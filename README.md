@@ -108,11 +108,28 @@ npm run dev
 ## ⚙️ 环境变量
 
 ```env
+# 服务器
 PORT=8080
+
+# PostgreSQL
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
 DB_PASS=your_password
 DB_NAME=vue_go_app
 DB_SSLMODE=disable
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_PASS=
+REDIS_DB=0
+
+# JWT 密钥（生产环境务必设置为 32 字符以上的随机字符串；
+# 未设置时每次启动随机生成，重启后所有登录态失效）
+JWT_SECRET=change-me-in-production
+
+# 邮箱凭据加密密钥（可选，任意字符串，经 SHA-256 派生 AES-256 密钥；
+# 未设置时使用内置默认密钥。注意：更换密钥后旧密文无法解密）
+MAILBOX_ENC_KEY=
 ```
