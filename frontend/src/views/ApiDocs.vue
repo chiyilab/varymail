@@ -35,7 +35,7 @@ Authorization: Bearer YOUR_API_KEY</pre>
           <div class="ep"><span class="method get">GET</span><code class="ep-path">/api/shop/services</code></div>
           <p class="sec-p">获取在售服务列表（下单时需要其中的 <code>id</code>）及取件单价。</p>
           <pre class="code"><button class="code-copy" title="复制" @click="copyCode($event)"><CopyOutline class="cc-ic" /></button>curl -H "Authorization: Bearer YOUR_API_KEY" \
-  "https://api.varymail.io/api/shop/services"</pre>
+  " https://vary.email/api/shop/services"</pre>
           <pre class="code"><button class="code-copy" title="复制" @click="copyCode($event)"><CopyOutline class="cc-ic" /></button><span class="c-cm">// 响应 data</span>
 {
   "items": [
@@ -62,7 +62,7 @@ Authorization: Bearer YOUR_API_KEY</pre>
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "service_id": 3 }' \
-  https://api.varymail.io/api/my/purchases</pre>
+   https://vary.email/api/my/purchases</pre>
           <pre class="code"><button class="code-copy" title="复制" @click="copyCode($event)"><CopyOutline class="cc-ic" /></button><span class="c-cm">// 响应 data</span>
 {
   "item": {
@@ -90,7 +90,7 @@ Authorization: Bearer YOUR_API_KEY</pre>
           <div class="ep"><span class="method get">GET</span><code class="ep-path">/api/my/purchases/{id}/code</code></div>
           <p class="sec-p">按取件权 <code>id</code> 取最新一封来信（含垃圾箱，发件人锁定为所购服务），并用后台配置的验证码规则提取 <code>code</code>。没有邮件时返回空对象 <code>{}</code>；有邮件但匹配不到验证码时 <code>code</code> 为空字符串。仅支持 API Key 访问。</p>
           <pre class="code"><button class="code-copy" title="复制" @click="copyCode($event)"><CopyOutline class="cc-ic" /></button>curl -H "Authorization: Bearer YOUR_API_KEY" \
-  "https://api.varymail.io/api/my/purchases/128/code"</pre>
+  " https://vary.email/api/my/purchases/128/code"</pre>
           <pre class="code"><button class="code-copy" title="复制" @click="copyCode($event)"><CopyOutline class="cc-ic" /></button><span class="c-cm">// 响应 data</span>
 {
   "id": "msg_71h3d2",
