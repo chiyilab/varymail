@@ -58,7 +58,7 @@ func payOrderJSON(o *model.RechargeOrder) gin.H {
 		"status":      o.Status,
 		"pay_info":    o.PayInfo,
 		"pay_kind":    o.PayKind,
-		"created_at":  o.CreatedAt.Format("2006-01-02 15:04"),
+		"created_at":  fmtCST(o.CreatedAt, layoutMinute),
 		"expires_at":  expiresAt,
 		"server_now":  time.Now().Unix(),
 	}

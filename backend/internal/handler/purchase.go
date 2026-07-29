@@ -58,7 +58,7 @@ func (h *PurchaseHandler) List(c *gin.Context) {
 			"service":    p.ServiceName,
 			"logo":       logos[p.ServiceName],
 			"email":      p.Email,
-			"created_at": p.CreatedAt.Format("2006-01-02 15:04"),
+			"created_at": fmtCST(p.CreatedAt, layoutSecond),
 		})
 	}
 	c.JSON(http.StatusOK, model.SuccessResponse(gin.H{"items": items, "total": total}))

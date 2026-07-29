@@ -43,8 +43,8 @@
             <tr v-for="o in orders" :key="o.id">
               <td style="font-family:ui-monospace,monospace;font-size:13px;font-weight:600">{{ o.id }}</td>
               <td style="font-size:13px;color:var(--text-secondary)">{{ o.user }}</td>
-              <td style="color:var(--text-muted);font-size:13px">{{ o.created_at }}</td>
-              <td style="color:var(--text-muted);font-size:13px">{{ o.paid_at || '-' }}</td>
+              <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ o.created_at }}</td>
+              <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ o.paid_at || '-' }}</td>
               <td style="font-size:13px;font-variant-numeric:tabular-nums">¥{{ o.amount.toFixed(2) }}</td>
               <td style="font-size:13px;color:var(--text-secondary)">{{ o.method === 'admin' ? '后台充值' : '在线支付' }}</td>
               <td>

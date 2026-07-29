@@ -56,6 +56,8 @@
   --sidebar-w: 240px;
   --ease: cubic-bezier(.4,0,.2,1);
   --t: all .2s var(--ease);
+  /* 等宽字体：时间、订单号、IP 等数字列靠它保证字宽一致 */
+  --mono: ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
 }
 
 html{scroll-behavior:smooth}
@@ -137,11 +139,14 @@ html body{font-size:16px;line-height:normal}
 .card:hover{box-shadow:var(--sh2)}
 
 /* ── BADGE ── */
-.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
 .badge-active{background:var(--sage-soft);color:var(--sage);border:1px solid rgba(23,160,94,.22)}
 .badge-inactive{background:#fef2f2;color:#dc2626;border:1px solid rgba(220,38,38,.2)}
 .badge-admin{background:var(--terra-soft);color:var(--terra);border:1px solid rgba(43,80,224,.22)}
 .badge-user{background:var(--cream-2);color:var(--ink-3);border:1px solid var(--border)}
+
+/* ── 时间列：等宽数字、不换行 ── */
+.time-cell{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* ── SECTION ── */
 .section{max-width:1160px;margin:0 auto;padding:96px 32px}

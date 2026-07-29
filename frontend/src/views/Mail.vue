@@ -350,9 +350,11 @@ async function selectMsg(i) {
 
 function fmtTime(t) {
   if (!t) return ''
-  const d = new Date(t)
-  const p = n => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+  return new Date(t).toLocaleString('zh-CN', {
+    timeZone: 'Asia/Shanghai', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).replace(/\//g, '-')
 }
 
 onBeforeUnmount(closeInbox)
@@ -457,7 +459,7 @@ onBeforeUnmount(closeInbox)
 
 .m-svc { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .m-icon { width: 26px; height: 26px; border-radius: 7px; background: var(--cream-2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.m-time { font-size: 12.5px; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+.m-time { font-size: 12.5px; color: var(--ink-4); font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .m-status { font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; justify-self: start; }
 .m-status.active { background: var(--sage-soft); color: var(--sage); }
 .m-status.expired { background: var(--cream-3); color: var(--ink-4); }
@@ -499,13 +501,13 @@ onBeforeUnmount(closeInbox)
 .mail-item.active { background: white; border-left: 3px solid var(--terra); padding-left: 15px; }
 .mi-from { font-size: 12px; font-weight: 700; color: var(--terra); margin-bottom: 3px; }
 .mi-subject { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
-.mi-time { font-size: 11.5px; color: var(--ink-4); }
+.mi-time { font-size: 11.5px; color: var(--ink-4); font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .mail-detail { overflow-y: auto; display: flex; flex-direction: column; }
 .md-meta { padding: 20px 26px; border-bottom: 1px solid var(--border); }
 .md-subject { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
 .md-from { font-size: 13px; color: var(--ink-3); margin-bottom: 3px; }
-.md-time { font-size: 12px; color: var(--ink-4); }
+.md-time { font-size: 12px; color: var(--ink-4); font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .md-body { padding: 24px 26px; font-size: 14px; color: var(--ink-2); line-height: 1.9; }
 .md-body p { margin-bottom: 10px; }
 .md-code {

@@ -322,7 +322,7 @@ func mailboxItem(mb model.Mailbox) gin.H {
 		"cycle":         mb.Cycle,
 		"services":      svcs,
 		"last_check_at": mb.LastCheckAt,
-		"created_at":    mb.CreatedAt.Format("2006-01-02 15:04"),
+		"created_at":    fmtCST(mb.CreatedAt, layoutSecond),
 	}
 }
 

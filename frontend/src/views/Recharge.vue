@@ -526,7 +526,7 @@ onMounted(() => {
 }
 .rec-row:last-child { border-bottom: none; }
 .rec-id { font-size: 12.5px; font-weight: 600; font-family: ui-monospace, monospace; color: var(--ink); }
-.rec-time { font-size: 11.5px; color: var(--ink-4); margin-top: 2px; }
+.rec-time { font-size: 11.5px; color: var(--ink-4); margin-top: 2px; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rec-right { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .rec-amount { font-size: 13.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
 

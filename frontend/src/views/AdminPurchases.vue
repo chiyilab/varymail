@@ -35,7 +35,7 @@
                 </span>
               </td>
               <td style="font-family:ui-monospace,monospace;font-size:13px">{{ p.email }}</td>
-              <td style="color:var(--text-muted);font-size:13px">{{ p.created_at }}</td>
+              <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ p.created_at }}</td>
             </tr>
           </tbody>
         </table>

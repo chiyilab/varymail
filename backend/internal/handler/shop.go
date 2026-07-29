@@ -214,7 +214,7 @@ func (h *ShopHandler) Buy(c *gin.Context) {
 				"service":    p.ServiceName,
 				"logo":       svc.Logo,
 				"status":     "active",
-				"created_at": p.CreatedAt.Format("2006-01-02 15:04"),
+				"created_at": fmtCST(p.CreatedAt, layoutSecond),
 			},
 			"balance": balance,
 		}))
@@ -276,7 +276,7 @@ func (h *ShopHandler) MyPurchases(c *gin.Context) {
 			"service":    r.ServiceName,
 			"logo":       logos[r.ServiceName],
 			"status":     r.Status,
-			"created_at": r.CreatedAt.Format("2006-01-02 15:04"),
+			"created_at": fmtCST(r.CreatedAt, layoutSecond),
 		})
 	}
 	c.JSON(http.StatusOK, model.SuccessResponse(gin.H{"items": items, "total": total}))

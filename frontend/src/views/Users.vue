@@ -76,8 +76,8 @@
                   </span>
                 </td>
                 <td style="font-size:13px;font-weight:600;color:var(--terra);font-variant-numeric:tabular-nums">¥{{ (user.recharged ?? 0).toFixed(2) }}</td>
-                <td style="color:var(--text-muted);font-size:13px">{{ formatDateTime(user.created_at) }}</td>
-                <td style="color:var(--text-muted);font-size:13px">{{ formatDateTime(user.last_login_at) }}</td>
+                <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ formatDateTime(user.created_at) }}</td>
+                <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ formatDateTime(user.last_login_at) }}</td>
                 <td style="color:var(--text-muted);font-size:13px;font-family:ui-monospace,monospace">{{ user.last_login_ip || '-' }}</td>
                 <td>
                   <span class="badge" :class="'badge-'+user.status">
@@ -275,11 +275,17 @@ function getAvatarBg(name) {
 }
 function formatDate(d) {
   if (!d) return '-'
-  return new Date(d).toLocaleDateString('zh-CN')
+  return new Date(d).toLocaleDateString('zh-CN', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit',
+  }).replace(/\//g, '-')
 }
 function formatDateTime(d) {
   if (!d) return '-'
-  return new Date(d).toLocaleString('zh-CN', { hour12: false })
+  return new Date(d).toLocaleString('zh-CN', {
+    timeZone: 'Asia/Shanghai', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).replace(/\//g, '-')
 }
 
 // Modal

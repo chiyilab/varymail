@@ -45,7 +45,7 @@
               </td>
               <td style="font-weight:600;font-size:14px;font-family:ui-monospace,monospace">{{ b.email }}</td>
               <td style="font-size:13px;font-weight:600;color:var(--terra);font-variant-numeric:tabular-nums">{{ b.services?.length || 0 }}/{{ serviceTotal }}</td>
-              <td style="color:var(--text-muted);font-size:13px">{{ b.created_at }}</td>
+              <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ b.created_at }}</td>
               <td>
                 <span class="badge" :class="statusClass(b.status)">{{ statusText(b.status) }}</span>
               </td>
@@ -558,9 +558,11 @@ async function selectMsg(i) {
 
 function fmtTime(t) {
   if (!t) return ''
-  const d = new Date(t)
-  const p = n => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`
+  return new Date(t).toLocaleString('zh-CN', {
+    timeZone: 'Asia/Shanghai', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+  }).replace(/\//g, '-')
 }
 
 const showDelete = ref(false)
@@ -730,7 +732,7 @@ async function doDelete() {
 .mail-item.active { background: white; border-left: 3px solid var(--terra); padding-left: 15px; }
 .mi-from { font-size: 12px; font-weight: 700; color: var(--terra); margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mi-subject { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.4; margin-bottom: 4px; }
-.mi-time { font-size: 11.5px; color: var(--ink-4); }
+.mi-time { font-size: 11.5px; color: var(--ink-4); font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .mail-foot { padding: 14px; text-align: center; font-size: 12px; color: var(--ink-4); }
 
@@ -738,7 +740,7 @@ async function doDelete() {
 .md-meta { padding: 20px 26px; border-bottom: 1px solid var(--border); }
 .md-subject { font-size: 17px; font-weight: 800; color: var(--ink); margin-bottom: 8px; }
 .md-from { font-size: 13px; color: var(--ink-3); margin-bottom: 3px; }
-.md-time { font-size: 12px; color: var(--ink-4); }
+.md-time { font-size: 12px; color: var(--ink-4); font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .md-body { padding: 24px 26px; font-size: 14px; color: var(--ink-2); line-height: 1.9; word-break: break-word; }
 .md-body :deep(img) { max-width: 100%; height: auto; }
 .md-body :deep(a) { color: var(--terra); }

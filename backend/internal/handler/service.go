@@ -30,7 +30,7 @@ func stockLevel(available int) string {
 	return "ok"
 }
 
-// serviceDTO 输出结构：created_at 格式化为 YYYY-MM-DD 与前端一致；
+// serviceDTO 输出结构：created_at 为东八区 YYYY-MM-DD HH:mm:ss，与后台其它页面一致；
 // available 为该服务的可用邮箱数（实时统计），库存档位由它推导
 func serviceDTO(s model.Service, available int) gin.H {
 	return gin.H{
@@ -42,7 +42,7 @@ func serviceDTO(s model.Service, available int) gin.H {
 		"status":       s.Status,
 		"stock":        stockLevel(available),
 		"available":    available,
-		"created_at":   s.CreatedAt.Format("2006-01-02"),
+		"created_at":   fmtCST(s.CreatedAt, layoutSecond),
 	}
 }
 

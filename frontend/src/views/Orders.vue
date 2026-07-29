@@ -186,7 +186,7 @@ function methodText(v) { return v === 'admin' ? '后台充值' : '在线支付' 
 .o-tbl tbody tr:last-child td { border-bottom: none; }
 .o-id { font-family: ui-monospace, monospace; font-weight: 600; color: var(--ink); }
 .o-amount { font-variant-numeric: tabular-nums; }
-.o-time { color: var(--ink-4); font-size: 12.5px; }
+.o-time { color: var(--ink-4); font-size: 12.5px; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .o-pay { color: var(--ink-3); }
 .ord-badge {
   font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px;

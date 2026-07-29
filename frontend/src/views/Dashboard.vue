@@ -149,7 +149,7 @@
                 <td style="color:var(--text-secondary);font-size:13px">{{ o.user }}</td>
                 <td style="font-size:13px;font-variant-numeric:tabular-nums">¥{{ o.amount.toFixed(2) }}</td>
                 <td><span class="ord-badge" :class="o.status">{{ orderStatusText(o.status) }}</span></td>
-                <td style="color:var(--text-muted);font-size:13px">{{ o.created_at }}</td>
+                <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ o.created_at }}</td>
               </tr>
             </tbody>
             <tbody v-else>
@@ -173,7 +173,7 @@ import message from '@/utils/message'
 
 const loading = ref(true)
 
-const today = new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'long' })
+const today = new Date().toLocaleDateString('zh-CN', { timeZone: 'Asia/Shanghai', month: 'long', day: 'numeric', weekday: 'long' })
 
 const dash = ref({
   users: { total: 0, active: 0, today: 0 },

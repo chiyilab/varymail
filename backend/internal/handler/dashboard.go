@@ -20,7 +20,7 @@ func NewDashboardHandler(db *gorm.DB) *DashboardHandler {
 
 // Get 仪表盘统计（仅管理员）：用户/邮箱池/服务/取件权总量、今日与近 14 天充值、热门服务、最近订单
 func (h *DashboardHandler) Get(c *gin.Context) {
-	now := time.Now()
+	now := time.Now().In(cstZone)
 	todayStart := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, now.Location())
 	yesterdayStart := todayStart.AddDate(0, 0, -1)
 
@@ -124,7 +124,7 @@ func (h *DashboardHandler) Get(c *gin.Context) {
 			"user":       o.UserName,
 			"amount":     o.Amount,
 			"status":     o.Status,
-			"created_at": o.CreatedAt.Format("01-02 15:04"),
+			"created_at": fmtCST(o.CreatedAt, "2006-01-02 15:04:05"),
 		})
 	}
 

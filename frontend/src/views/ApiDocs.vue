@@ -70,7 +70,7 @@ Authorization: Bearer YOUR_API_KEY</pre>
     "email": "kw3f9x@outlook.com",
     "service": "netflix",
     "status": "active",
-    "created_at": "2026-07-27 09:12"
+    "created_at": "2026-07-27 09:12:35"
   },
   "balance": 8.5
 }</pre>

@@ -53,7 +53,7 @@
                 <span class="stock-badge" :class="s.stock">{{ stockText(s.stock) }}</span>
               </td>
               <td style="font-size:13px;font-weight:600;color:var(--terra);font-variant-numeric:tabular-nums">{{ s.available ?? 0 }}</td>
-              <td style="color:var(--text-muted);font-size:13px">{{ s.created_at }}</td>
+              <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ s.created_at }}</td>
               <td>
                 <span class="badge" :class="'badge-'+s.status">{{ s.status === 'active' ? '上架' : '下架' }}</span>
               </td>

@@ -58,7 +58,7 @@ func (h *OrderHandler) List(c *gin.Context) {
 	for _, o := range list {
 		paidAt := ""
 		if o.PaidAt != nil {
-			paidAt = o.PaidAt.Format("2006-01-02 15:04")
+			paidAt = fmtCST(*o.PaidAt, layoutSecond)
 		}
 		items = append(items, gin.H{
 			"id":         o.OrderNo,
@@ -66,7 +66,7 @@ func (h *OrderHandler) List(c *gin.Context) {
 			"amount":     o.Amount,
 			"method":     o.Method,
 			"status":     o.Status,
-			"created_at": o.CreatedAt.Format("2006-01-02 15:04"),
+			"created_at": fmtCST(o.CreatedAt, layoutSecond),
 			"paid_at":    paidAt,
 		})
 	}
@@ -109,7 +109,7 @@ func (h *OrderHandler) MyList(c *gin.Context) {
 	for _, o := range list {
 		paidAt := ""
 		if o.PaidAt != nil {
-			paidAt = o.PaidAt.Format("2006-01-02 15:04")
+			paidAt = fmtCST(*o.PaidAt, layoutMinute)
 		}
 		var expiresAt int64
 		if o.ExpiresAt != nil {
@@ -121,7 +121,7 @@ func (h *OrderHandler) MyList(c *gin.Context) {
 			"method":      o.Method,
 			"pay_channel": o.PayChannel,
 			"status":      o.Status,
-			"created_at":  o.CreatedAt.Format("2006-01-02 15:04"),
+			"created_at":  fmtCST(o.CreatedAt, layoutMinute),
 			"paid_at":     paidAt,
 			"expires_at":  expiresAt,
 			"server_now":  now,
