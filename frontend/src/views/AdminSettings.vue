@@ -127,9 +127,18 @@
         <div class="form-group">
           <label class="form-label">支付方式</label>
           <p class="field-hint">勾选哪些，前台就只显示哪些。</p>
-          <div class="pay-methods">
-            <label class="pay-check"><input type="checkbox" v-model="form.payWechat" /><span>微信</span></label>
-            <label class="pay-check"><input type="checkbox" v-model="form.payAlipay" /><span>支付宝</span></label>
+          <div class="pay-grid">
+            <button
+              type="button"
+              class="pay-item"
+              v-for="c in payOptions"
+              :key="c.key"
+              :class="{ active: form[c.key] }"
+              @click="form[c.key] = !form[c.key]"
+            >
+              <span class="pay-ic"><img :src="c.icon" width="20" height="20" alt="" /></span>
+              <span class="pay-name">{{ c.label }}</span>
+            </button>
           </div>
         </div>
         <div class="form-group">
@@ -243,6 +252,8 @@
 <script setup>
 import { ref, reactive, watch, onMounted } from 'vue'
 import { GlobeOutline, PersonAddOutline, MailOutline, MegaphoneOutline, WalletOutline, ImageOutline, CheckmarkOutline, CloseOutline } from '@vicons/ionicons5'
+import wechatIcon from '@/assets/wechat.svg'
+import alipayIcon from '@/assets/alipay.svg'
 import { settingApi } from '@/api/setting'
 import { uploadApi } from '@/api/upload'
 import message from '@/utils/message'
@@ -291,6 +302,12 @@ onMounted(async () => {
     message.error(e.response?.data?.message || '加载配置失败')
   }
 })
+
+// 支付方式多选（图标卡片，样式同前台充值页）
+const payOptions = [
+  { key: 'payWechat', label: '微信支付', icon: wechatIcon },
+  { key: 'payAlipay', label: '支付宝', icon: alipayIcon },
+]
 
 // 找回密码依赖邮箱验证码：关闭验证码时强制关闭找回密码
 watch(() => form.emailCodeRequired, (v) => {
@@ -493,9 +510,33 @@ textarea.input { resize: vertical; min-height: 72px; line-height: 1.6; }
 }
 .logo-remove:hover { background: rgba(214,69,69,.12); color: var(--red); }
 
-/* pay methods */
-.pay-methods { display: flex; gap: 18px; padding: 4px 0; }
-.pay-check { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; cursor: pointer; }
-.pay-check input { width: 15px; height: 15px; accent-color: var(--terra); cursor: pointer; }
+/* 支付方式多选（图标卡片，同前台充值页） */
+.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; }
+.pay-item {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px; border: 1.5px solid var(--border); border-radius: var(--r-l);
+  background: white; cursor: pointer; transition: var(--t);
+  font-size: 14px; font-weight: 600; color: var(--ink); font-family: 'DM Sans', sans-serif;
+}
+.pay-ic {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--cream-2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center; transition: var(--t);
+}
+.pay-item:hover { border-color: rgba(43,80,224,.45); transform: translateY(-1px); box-shadow: var(--sh1); }
+.pay-item.active {
+  border-color: var(--terra);
+  background: color-mix(in srgb, var(--terra) 6%, white);
+  font-weight: 700;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--terra) 13%, transparent);
+}
+.pay-item.active .pay-ic { background: white; border-color: rgba(43,80,224,.25); }
+.pay-item.active::after {
+  content: ''; position: absolute; top: -7px; right: -7px; width: 19px; height: 19px;
+  border-radius: 50%; background: var(--terra);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 13l4 4 10-10'/%3E%3C/svg%3E");
+  background-size: 10px 10px; background-position: center; background-repeat: no-repeat;
+  box-shadow: 0 2px 6px rgba(43,80,224,.4);
+}
 </style>
 
