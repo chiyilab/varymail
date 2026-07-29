@@ -511,7 +511,7 @@ textarea.input { resize: vertical; min-height: 72px; line-height: 1.6; }
 .logo-remove:hover { background: rgba(214,69,69,.12); color: var(--red); }
 
 /* 支付方式多选（图标卡片，同前台充值页） */
-.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; }
+.pay-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .pay-item {
   position: relative; display: flex; align-items: center; justify-content: center; gap: 10px;
   padding: 14px; border: 1.5px solid var(--border); border-radius: var(--r-l);
