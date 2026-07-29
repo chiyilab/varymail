@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tgz
+*.zip
+
+# Compiled binaries
+backend/server
+backend/server_linux
+backend/server_linux_deploy
+*.exe
+
+# Logs
+*.log
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Caches
+.vite-cache/
+.gocache/
+.gotmp/
+.npmcache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
