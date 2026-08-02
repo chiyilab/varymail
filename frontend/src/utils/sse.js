@@ -1,4 +1,4 @@
-import { getToken } from '@/api/request'
+import { getToken, setToken } from '@/api/request'
 
 /**
  * 用 fetch 流式读取 SSE，token 走 Authorization 头（EventSource 无法带请求头）。
@@ -16,6 +16,25 @@ export function openSSE(url, handlers, onError) {
           headers: { Authorization: `Bearer ${getToken()}`, Accept: 'text/event-stream' },
           signal: ctrl.signal,
         })
+        // JWT 满 2h 后端会在 SSE 响应头下发续签 token，必须落盘：
+        // 否则宽限期后旧 token 失效，SSE 重连与其他请求都会被误判"别处登录"
+        const newToken = res.headers.get('x-new-token')
+        if (newToken) setToken(newToken)
+        if (res.status === 401) {
+          // 登录失效（被挤下线/凭证过期）：与 axios 拦截器一致——清本地凭证、
+          // 触发全局登录弹窗，并停止重连（无有效凭证时重连只会持续 401）。
+          // 重新登录后回到页面时视图重新挂载会再次 openSSE。
+          let msg = '登录已过期，请重新登录'
+          try {
+            const body = await res.json()
+            if (body?.message) msg = body.message
+          } catch { /* 响应体非 JSON 时用默认文案 */ }
+          if (getToken()) {
+            setToken('')
+            window.dispatchEvent(new CustomEvent('vm-auth-expired', { detail: msg }))
+          }
+          return
+        }
         if (!res.ok || !res.body) throw new Error(`SSE ${res.status}`)
         const reader = res.body.getReader()
         const decoder = new TextDecoder()
