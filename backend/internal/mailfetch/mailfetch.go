@@ -64,7 +64,9 @@ func (c *Client) Verify(ctx context.Context, acc Account) error {
 }
 
 // ListMessages 取整个邮箱（含垃圾箱等所有文件夹）的邮件头部，支持分页与按发件人过滤。
-// top 为每页条数，skip 为偏移；sender 非空时按发件人地址精确过滤（此时不排序，避免 Graph 报错）。
+// top 为每页条数，skip 为偏移；sender 非空时按发件人地址精确过滤。
+// 始终按 receivedDateTime 倒序：Graph 要求 $orderby 的属性必须出现在 $filter 最前面，
+// 因此过滤时在 $filter 前补一个恒真的 receivedDateTime 条件。
 // 返回本页邮件与是否还有下一页。
 func (c *Client) ListMessages(ctx context.Context, acc Account, top, skip int, sender string) ([]Message, bool, error) {
 	if top < 1 {
@@ -86,10 +88,9 @@ func (c *Client) ListMessages(ctx context.Context, acc Account, top, skip int, s
 		if !senderRe.MatchString(sender) {
 			return nil, false, fmt.Errorf("invalid sender filter: %q", sender)
 		}
-		q.Set("$filter", fmt.Sprintf("from/emailAddress/address eq '%s'", sender))
-	} else {
-		q.Set("$orderby", "receivedDateTime desc")
+		q.Set("$filter", fmt.Sprintf("receivedDateTime ge 1970-01-01T00:00:00Z and from/emailAddress/address eq '%s'", sender))
 	}
+	q.Set("$orderby", "receivedDateTime desc")
 	u := fmt.Sprintf("%s/me/messages?%s", graphBase, q.Encode())
 
 	resp, err := c.graphGet(ctx, tok, u)
