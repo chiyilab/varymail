@@ -504,8 +504,27 @@ func (h *AuthHandler) Logout(c *gin.Context) {
 	c.JSON(http.StatusOK, model.SuccessResponse(nil))
 }
 
-// Me 获取当前登录用户
+// Me 获取当前登录用户（附带累计充值金额：已支付充值订单之和）
 func (h *AuthHandler) Me(c *gin.Context) {
-	user, _ := c.Get("user")
-	c.JSON(http.StatusOK, model.SuccessResponse(user))
+	user := c.MustGet("user").(model.User)
+	var totalRecharged float64
+	h.DB.Model(&model.RechargeOrder{}).
+		Where("user_id = ? AND status = ?", user.ID, model.OrderPaid).
+		Select("COALESCE(SUM(amount), 0)").Scan(&totalRecharged)
+	c.JSON(http.StatusOK, model.SuccessResponse(gin.H{
+		"id":              user.ID,
+		"created_at":      user.CreatedAt,
+		"updated_at":      user.UpdatedAt,
+		"name":            user.Name,
+		"email":           user.Email,
+		"role":            user.Role,
+		"status":          user.Status,
+		"avatar":          user.Avatar,
+		"points":          user.Points,
+		"recharged":       user.Recharged,
+		"total_recharged": totalRecharged,
+		"last_login_at":   user.LastLoginAt,
+		"last_login_ip":   user.LastLoginIP,
+	}))
 }
+

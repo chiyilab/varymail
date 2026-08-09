@@ -28,12 +28,12 @@
               <span class="badge badge-user" v-else>普通用户</span>
             </div>
             <div class="info-row">
-              <span class="info-label">积分余额</span>
-              <span class="info-val accent">{{ (auth.user?.points ?? 0).toLocaleString() }} 积分</span>
+              <span class="info-label">账户余额</span>
+              <span class="info-val accent">¥{{ (auth.user?.recharged ?? 0).toFixed(2) }}</span>
             </div>
             <div class="info-row">
               <span class="info-label">累计充值</span>
-              <span class="info-val">¥{{ (auth.user?.recharged ?? 0).toFixed(2) }}</span>
+              <span class="info-val">¥{{ (auth.user?.total_recharged ?? 0).toFixed(2) }}</span>
             </div>
           </div>
         </div>
@@ -213,3 +213,4 @@ onMounted(() => {
   .settings-layout { grid-template-columns: 1fr; }
 }
 </style>
+

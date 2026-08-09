@@ -53,11 +53,39 @@ func (h *UserHandler) GetUsers(c *gin.Context) {
 		return
 	}
 
+	// 累计充值金额：已支付充值订单按用户求和
+	totals := map[uint]float64{}
+	if len(users) > 0 {
+		ids := make([]uint, 0, len(users))
+		for _, u := range users {
+			ids = append(ids, u.ID)
+		}
+		var rows []struct {
+			UserID uint
+			Total  float64
+		}
+		h.DB.Model(&model.RechargeOrder{}).
+			Select("user_id, COALESCE(SUM(amount), 0) AS total").
+			Where("user_id IN ? AND status = ?", ids, model.OrderPaid).
+			Group("user_id").Scan(&rows)
+		for _, r := range rows {
+			totals[r.UserID] = r.Total
+		}
+	}
+	type userWithTotal struct {
+		model.User
+		TotalRecharged float64 `json:"total_recharged"`
+	}
+	list := make([]userWithTotal, 0, len(users))
+	for _, u := range users {
+		list = append(list, userWithTotal{User: u, TotalRecharged: totals[u.ID]})
+	}
+
 	c.JSON(http.StatusOK, model.Response{
 		Code:    200,
 		Message: "success",
 		Data: gin.H{
-			"list":      users,
+			"list":      list,
 			"total":     total,
 			"page":      page,
 			"page_size": pageSize,

@@ -53,7 +53,8 @@
                 <th>用户名</th>
                 <th>邮箱</th>
                 <th>角色</th>
-                <th>金额</th>
+                <th>余额</th>
+                <th>累计充值</th>
                 <th>注册时间</th>
                 <th>最近登录</th>
                 <th>登录 IP</th>
@@ -76,6 +77,7 @@
                   </span>
                 </td>
                 <td style="font-size:13px;font-weight:600;color:var(--terra);font-variant-numeric:tabular-nums">¥{{ (user.recharged ?? 0).toFixed(2) }}</td>
+                <td style="font-size:13px;font-variant-numeric:tabular-nums">¥{{ (user.total_recharged ?? 0).toFixed(2) }}</td>
                 <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ formatDateTime(user.created_at) }}</td>
                 <td class="time-cell" style="color:var(--text-muted);font-size:13px">{{ formatDateTime(user.last_login_at) }}</td>
                 <td style="color:var(--text-muted);font-size:13px;font-family:ui-monospace,monospace">{{ user.last_login_ip || '-' }}</td>
