@@ -48,6 +48,13 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="qq-ad" title="点击复制 QQ 群号" @click="copyQqGroup">
+          <span class="qq-ad-badge">QQ</span>
+          <span class="qq-ad-body">
+            <span class="qq-ad-title">{{ qqCopied ? '已复制群号 ✓' : '官方交流群' }}</span>
+            <span class="qq-ad-num">1106849765</span>
+          </span>
+        </button>
         <div class="side-promo" v-if="boxTotal > 0">
           <div class="sp-top">
             <span class="sp-label">邮箱池健康度</span>
@@ -77,6 +84,24 @@
 import { ref, computed, onMounted } from 'vue'
 import { BarChartOutline, PeopleOutline, AppsOutline, MailOutline, ReceiptOutline, CartOutline, SettingsOutline, ExitOutline } from '@vicons/ionicons5'
 import { dashboardApi } from '@/api/dashboard'
+
+/* QQ 群推广：点击复制群号 */
+const QQ_GROUP = '1106849765'
+const qqCopied = ref(false)
+async function copyQqGroup() {
+  try {
+    await navigator.clipboard.writeText(QQ_GROUP)
+  } catch {
+    const ta = document.createElement('textarea')
+    ta.value = QQ_GROUP
+    document.body.appendChild(ta)
+    ta.select()
+    document.execCommand('copy')
+    ta.remove()
+  }
+  qqCopied.value = true
+  setTimeout(() => { qqCopied.value = false }, 1600)
+}
 
 /* 邮箱池健康度：可用邮箱 / 总邮箱 */
 const boxActive = ref(0)
@@ -125,5 +150,26 @@ onMounted(async () => {
 .sp-total { font-family: 'DM Sans', sans-serif; font-size: 11px; color: rgba(255,255,255,.55); }
 .sp-bar { height: 5px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; }
 .sp-fill { height: 100%; border-radius: 99px; background: white; }
+
+/* ── QQ 群推广卡 ── */
+.qq-ad {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  padding: 10px 12px; margin-bottom: 12px; border-radius: 14px; cursor: pointer;
+  border: 1px solid #bae6fd;
+  background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+  font-family: inherit; text-align: left;
+  transition: box-shadow .18s ease, border-color .18s ease, transform .12s ease;
+}
+.qq-ad:hover { border-color: #7dd3fc; box-shadow: 0 4px 14px -3px rgba(2,132,199,.28); }
+.qq-ad:active { transform: scale(.98); }
+.qq-ad-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 24px; padding: 0 7px; border-radius: 7px; flex-shrink: 0;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #fff; font-size: 11px; font-weight: 800;
+}
+.qq-ad-body { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.qq-ad-title { font-size: 11px; font-weight: 600; color: #0369a1; }
+.qq-ad-num { font-size: 13px; font-weight: 800; color: #0c4a6e; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
 
 </style>
