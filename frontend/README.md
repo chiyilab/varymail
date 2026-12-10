@@ -1,6 +1,6 @@
 # VarYMail Frontend
 
-VarYMail 的前端应用，基于 Vue 3 + Vite，包含用户端页面、管理后台、支付弹窗、邮件实时推送与 API 文档页。
+VarYMail 邮箱取件权销售平台的前端应用，基于 Vue 3 + Vite，包含用户端页面、管理后台、支付弹窗、邮件实时推送与 API 文档页。
 
 ## 技术栈
 

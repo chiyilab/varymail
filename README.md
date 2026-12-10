@@ -1,8 +1,8 @@
 # VarYMail
 
-> 按服务取件的共享邮箱平台：管理员导入 Outlook / Microsoft 邮箱并配置目标服务，用户只为需要的服务购买取件权，通过网页或 API 拉取邮件与验证码。
+> 邮箱取件权销售平台：管理员导入 Outlook / Microsoft 邮箱并配置目标服务，用户只为需要的服务购买取件权，通过网页或 API 拉取邮件与验证码。
 
-VarYMail 是一个前后端分离项目，前端使用 Vue 3 + Vite，后端使用 Go + Gin，数据存储使用 PostgreSQL，登录态与热点数据缓存使用 Redis。
+VarYMail 是一个面向邮箱取件权销售场景的前后端分离项目，前端使用 Vue 3 + Vite，后端使用 Go + Gin，数据存储使用 PostgreSQL，登录态与热点数据缓存使用 Redis。
 
 ## ✨ 核心功能
 
